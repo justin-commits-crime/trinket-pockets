@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product – Trinket Pockets Beta</title>
+<meta name="description" content="Pouches, stickers and charms from Trinket Pockets, hand-packed in Melbourne.">
+<meta property="og:title" content="Trinket Pockets Beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF7AB8'/%3E%3Cpath d='M16 3c.8 7 3 9.2 10 10-7 .8-9.2 3-10 10-.8-7-3-9.2-10-10 7-.8 9.2-3 10-10z' fill='%232A1F26'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Montserrat:wght@300;500;700&amp;family=Chewy&amp;family=Courier+Prime&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FCFBF8;color:#2A1F26;font-family:'EB Garamond',Georgia,serif}
+a{color:#2A1F26}a:hover{color:#B0174A}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2A1F26;outline-offset:3px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:2px solid #2A1F26;background:#fff}
+.bar img{display:block;height:54px;width:auto}
+.bar nav{display:flex;align-items:center;gap:12px}
+.bar nav a.l{background:#2A1F26;color:#fff;text-decoration:none;padding:6px 13px 5px;font:500 17px Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bar nav a.l:hover{background:#FF7AB8;color:#2A1F26}
+.icon-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#FF7AB8;color:#2A1F26}
+.icon-btn:hover{background:#2A1F26;color:#fff}
+.cart-btn{position:relative;border:0;cursor:pointer;padding:0;font:inherit}
+.cart-n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2A1F26;color:#fff;font:700 12px/20px Montserrat,Arial,sans-serif;text-align:center}
+.cart-n:empty{display:none}
+main{max-width:1160px;margin:0 auto;padding:32px 28px 72px}
+.pd-msg{padding:60px 0;text-align:center;font:18px 'Courier Prime','Courier New',monospace}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.pd-media{background:#fff;padding:14px;box-shadow:0 16px 26px -14px rgba(40,30,38,.5)}
+.pd-main{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;background-color:#FFE3EE;background-image:repeating-linear-gradient(135deg,rgba(255,122,184,.18) 0 2px,transparent 2px 10px);border:1px dashed #E0559A;color:#5A3048;font-style:italic;font-size:16px;padding:14px}
+.pd-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pd-thumbs button{width:64px;height:64px;padding:0;border:2px solid #2A1F26;background:#fff;cursor:pointer;opacity:.7}
+.pd-thumbs button[aria-pressed=true]{opacity:1;border-color:#FF7AB8}
+.pd-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-crumbs{margin:0 0 10px;font:500 13px Montserrat,Arial,sans-serif;letter-spacing:.05em}
+.pd-title{margin:0 0 8px;font:700 44px/1.05 Montserrat,Arial,sans-serif;letter-spacing:-.02em}
+.pd-rib{display:inline-block;margin:0 0 10px;background:#FFE04D;border:2px solid #2A1F26;padding:4px 10px;font:700 14px Montserrat,Arial,sans-serif}
+.pd-price{margin:0 0 16px;font:400 26px 'Courier Prime','Courier New',monospace}
+.strike{opacity:.6;text-decoration:line-through;font-size:20px}
+.pd-desc{font:17px/1.6 'Courier Prime','Courier New',monospace;margin-bottom:18px}
+.pd-desc p{margin:0 0 .6em}
+.pd-opt{border:0;padding:0;margin:0 0 16px}
+.pd-opt legend{padding:0;margin-bottom:8px;font:700 14px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:8px;margin:0 8px 8px 0;padding:9px 16px;border:2px solid #2A1F26;background:#fff;color:#2A1F26;font:500 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#FF7AB8}
+.chip:hover:not([disabled]){background:#FFE04D}
+.chip[disabled]{opacity:.4;cursor:default;text-decoration:line-through}
+.chip i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #2A1F26}
+.pd-in{width:100%;max-width:320px;padding:10px 12px;border:2px solid #2A1F26;font:16px 'Courier Prime','Courier New',monospace;background:#fff}
+.pd-buy{display:flex;gap:14px;align-items:center;margin:8px 0 12px;flex-wrap:wrap}
+.pd-step{display:inline-flex;align-items:center;border:2px solid #2A1F26;background:#fff}
+.pd-step button{width:44px;height:44px;border:0;background:#fff;color:#2A1F26;font-size:20px;cursor:pointer}
+.pd-step button:hover:not([disabled]){background:#FFE04D}
+.pd-step button[disabled]{opacity:.4;cursor:default}
+.pd-step span{min-width:40px;text-align:center;font:700 16px Montserrat,Arial,sans-serif}
+.pd-add{background:#FF7AB8;color:#2A1F26;border:2.5px solid #2A1F26;box-shadow:6px 6px 0 #2A1F26;padding:14px 26px;font:700 15px Montserrat,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.pd-add:hover:not([disabled]){background:#FFA3CE}
+.pd-add[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.pd-note{margin:0 0 8px;font:15px 'Courier Prime','Courier New',monospace}
+.pd-err{margin:0 0 8px;color:#B0174A;font:500 15px Montserrat,Arial,sans-serif}
+.pd-info-s{border-top:2px solid #2A1F26;padding:12px 0;font:16px/1.6 'Courier Prime','Courier New',monospace}
+.pd-info-s summary{cursor:pointer;font:700 14px Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:820px){.pd-grid{grid-template-columns:minmax(0,1fr)}.pd-title{font-size:34px}.bar{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header class="bar">
+<a href="/" aria-label="Trinket Pockets home"><img src="https://static.wixstatic.com/media/cebbd2_34f718ece1f6498a864c384671f24d9c~mv2.png" alt="Trinket Pockets" width="2000" height="950"></a>
+<nav aria-label="Main">
+<a class="l" href="/#shop">Shop</a>
+<button type="button" class="icon-btn cart-btn" data-cart-open aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><span class="cart-n" data-cart-count></span></button>
+</nav>
+</header>
+<main id="pd" aria-live="polite"><p class="pd-msg">Loading…</p></main>
+<script type="module" src="/js/product.js"></script>
+</body>
+</html>

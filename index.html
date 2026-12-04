@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trinket Pockets Beta</title>
+<meta name="description" content="A little shop for small goods, stationery and everyday keepsakes. Pouches, stickers and charms, picked one by one and hand-packed in Melbourne.">
+<meta property="og:title" content="Trinket Pockets Beta">
+<meta property="og:description" content="Pouches, stickers and charms, picked one by one and hand-packed in Melbourne.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF7AB8'/%3E%3Cpath d='M16 3c.8 7 3 9.2 10 10-7 .8-9.2 3-10 10-.8-7-3-9.2-10-10 7-.8 9.2-3 10-10z' fill='%232A1F26'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Montserrat:wght@300;500;700&amp;family=Chewy&amp;family=Courier+Prime&amp;family=Reenie+Beanie&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#2A1F26}a:hover{color:#B0174A}
+.paper{background-color:#FCFBF8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .22  0 0 0 .5 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.5'/%3E%3C/svg%3E");background-size:300px 300px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;z-index:100;font-family:Montserrat,Arial,sans-serif;font-weight:700}
+.skip:focus{left:8px}
+.tp a:focus-visible{outline:3px solid #2A1F26;outline-offset:3px}
+.mont{font-family:Montserrat,Arial,sans-serif}
+.stage{position:relative;height:1000px;max-width:1600px;margin:0 auto}
+.stage > *{position:absolute}
+.lbl-nav{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.lbl-nav a{display:inline-block;background:#2A1F26;color:#FFFFFF;text-decoration:none;padding:6px 13px 5px;font-family:Montserrat,Arial,sans-serif;font-weight:500;font-size:21px;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+.lbl-nav a.on{background:#FF7AB8;color:#2A1F26}
+.lbl-nav a:hover{background:#FF7AB8;color:#2A1F26}
+.icon-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#FF7AB8;color:#2A1F26}
+.icon-btn:hover{background:#2A1F26;color:#FFFFFF}
+.wordmark{font-family:Chewy,'Comic Sans MS',cursive;font-weight:400;line-height:.82;letter-spacing:.01em;-webkit-text-stroke:2.5px #2A1F26;paint-order:stroke fill;text-shadow:3px 4px 0 #2A1F26}
+.vtab{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:2px solid #2A1F26;border-left:0;padding:18px 10px;writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font-family:Montserrat,Arial,sans-serif;font-weight:500;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:#2A1F26}
+.vtab:hover{background:#FF7AB8;color:#2A1F26}
+.btn-shop{display:inline-flex;align-items:center;gap:12px;background:#FF7AB8;color:#2A1F26;text-decoration:none;border:2.5px solid #2A1F26;box-shadow:6px 6px 0 #2A1F26;padding:14px 22px;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.btn-shop:hover{color:#2A1F26;background:#FFA3CE}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;background-color:#FFE3EE;background-image:repeating-linear-gradient(135deg,rgba(255,122,184,.18) 0 2px,transparent 2px 10px);border:1px dashed #E0559A;color:#5A3048;font-family:'EB Garamond',Georgia,serif;font-size:15px;font-style:italic;padding:14px;box-sizing:border-box}
+.tape{position:absolute;top:-16px;left:50%;width:120px;height:32px;margin-left:-60px;opacity:.93}
+.tape.dots{background-color:#F7F7F2;background-image:radial-gradient(#2A1F26 3px,transparent 3.5px);background-size:16px 16px}
+.tape.gingham{background-color:#FFFFFF;background-image:repeating-linear-gradient(0deg,rgba(255,122,184,.55) 0 7px,transparent 7px 14px),repeating-linear-gradient(90deg,rgba(255,122,184,.55) 0 7px,transparent 7px 14px)}
+.pt-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.deco{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.btn-shop{transition:transform .15s,box-shadow .15s}.btn-shop:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 #2A1F26}}
+@media (max-width:1100px){
+.stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:36px;padding:28px 24px 72px}
+.stage > *{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important}
+.stage > .deco,.stage > .vtab{display:none}
+.stage > .logo{order:-1;transform:none !important}
+.stage > .lbl-nav{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.stage > .hero-img{width:100% !important;max-width:520px;transform:rotate(-1deg) !important}
+.stage > .note{width:100% !important;max-width:440px}
+.stage > .pouch{width:100% !important;max-width:560px;order:5}
+}
+@media (max-width:600px){.lbl-nav a{font-size:18px}.stage > .stamp{align-items:center !important}}
+.sf-wrap{display:flex;align-items:flex-start;background:#2A1F26}
+.sf-rail{flex:0 0 96px;align-self:stretch;background:#FFE04D;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:28px;padding:32px 0}
+.sf-rail-title{position:sticky;top:32px;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Chewy,'Comic Sans MS',cursive;font-weight:400;font-size:88px;line-height:1;color:#2A1F26;white-space:nowrap}
+.sf-grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px;min-width:0}
+.sf-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tile{border-radius:28px;overflow:hidden;color:#2A1F26}
+.cat{display:flex;align-items:center;gap:22px;padding:18px 0;border-bottom:2px solid #2A1F26;text-decoration:none;color:#2A1F26;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:32px;letter-spacing:-.01em}
+.cat:hover{color:#FFFFFF}
+.cat-thumb{flex:0 0 72px;height:72px;display:flex;align-items:center;justify-content:center}
+.cat-thumb svg{width:60px;height:60px}
+.sf-h{margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.02em}
+.sf-h3{margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.sf-mono{margin:0;font-family:'Courier Prime','Courier New',monospace;font-size:18px;line-height:1.5}
+.tile-img{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile-body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px}
+.buy{display:flex;align-items:center;gap:12px;margin-top:6px}
+.bag{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding-left:16px;background:#FFFFFF;border:2px solid #2A1F26;text-decoration:none;color:#2A1F26;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:17px}
+.bag .price{align-self:stretch;display:flex;align-items:center;border-left:2px solid #2A1F26;padding:0 14px;font-family:'Courier Prime','Courier New',monospace;font-weight:400}
+.bag:hover{background:#2A1F26;color:#FFFFFF}.bag:hover .price{border-color:#FFFFFF}
+.heart{width:44px;height:44px;border:0;background:transparent;color:#2A1F26;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.heart:hover svg{fill:#FFFFFF}
+.heart[aria-pressed=true] svg{fill:#2A1F26}
+.tp button:focus-visible{outline:3px solid #2A1F26;outline-offset:2px}
+.price-tag{position:absolute;right:18px;top:18px;background:#FFE04D;border:2px solid #2A1F26;padding:6px 12px;transform:rotate(8deg);font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:18px}
+@media (max-width:1100px){.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-col:nth-child(3){grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.sf-wrap{flex-direction:column;align-items:stretch}.sf-rail{flex-direction:row;justify-content:space-between;padding:14px 20px}.sf-rail-title{position:static;writing-mode:horizontal-tb;transform:none;font-size:46px}.sf-grid{grid-template-columns:minmax(0,1fr);padding:12px}.sf-col:nth-child(3){display:flex}.cat{font-size:26px}}
+.hero-grid{background-color:#FFFFFF;background-image:linear-gradient(rgba(74,128,224,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(74,128,224,.2) 1px,transparent 1px),linear-gradient(180deg,#DCEEFB 0%,#FFFFFF 100%);background-size:24px 24px,24px 24px,100% 100%;background-position:-1px -1px,-1px -1px,0 0;background-repeat:repeat,repeat,no-repeat}
+
+.cart-btn{position:relative;border:0;cursor:pointer;padding:0;font:inherit}
+.cart-n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2A1F26;color:#fff;font:700 12px/20px Montserrat,Arial,sans-serif;text-align:center;box-sizing:border-box}
+.cart-n:empty{display:none}
+#shop{scroll-margin-top:0}
+.sf-msg{grid-column:1/-1;margin:0;padding:48px 16px;color:#FFFFFF;text-align:center;font-family:'Courier Prime','Courier New',monospace;font-size:18px}
+.sf-msg button{margin-left:10px;cursor:pointer;font:700 14px Montserrat,Arial,sans-serif;padding:8px 14px;background:#FF7AB8;color:#2A1F26;border:2px solid #2A1F26}
+.tile a{color:inherit;text-decoration:none}
+.tile h3 a:hover{text-decoration:underline}
+.tile .tile-img{aspect-ratio:4/3}
+.tile .tile-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tile-img .ph{width:100%;height:100%;border-radius:0;border-width:0}
+.tile .strike{opacity:.6;text-decoration:line-through;margin-left:8px}
+button.bag{cursor:pointer;font-family:Montserrat,Arial,sans-serif}
+.bag[disabled]{opacity:.6;cursor:default}
+.tp .tile a:focus-visible,.tp .tile button:focus-visible{outline:3px solid #2A1F26;outline-offset:3px}
+
+.washi{left:50%;top:470px;width:125%;height:56px;margin:0;transform:translate(-50%,-50%) rotate(-20deg);z-index:2;display:flex;align-items:center;justify-content:flex-start;gap:18px;padding:0 0 0 200px;box-sizing:border-box;white-space:nowrap;pointer-events:none;color:#2A1F26;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;background-color:rgba(255,224,77,.94);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 9px);box-shadow:0 4px 8px -3px rgba(40,30,38,.35)}
+.washi i{font-style:normal;font-size:22px;letter-spacing:0}
+@media (max-width:1100px){
+.stage > .washi{order:4;width:calc(100% + 48px) !important;height:auto;margin:0 -24px;padding:14px 20px;white-space:normal;flex-wrap:wrap;justify-content:center;gap:6px 14px;text-align:center;font-size:15px;transform:rotate(-2deg) !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contact">Skip to contact</a>
+<div id="top" class="tp paper" style="position: relative; overflow: hidden; font-family: 'EB Garamond', Garamond, Georgia, serif; color: #2A1F26; min-height: 100vh">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7"></feDisplacementMap></filter>
+<filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="9" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="10" result="d"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="2" result="g"></feTurbulence><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="ga"></feColorMatrix><feComposite in="d" in2="ga" operator="in"></feComposite></filter>
+<pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.9" fill="#2A1F26"></circle></pattern>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#9A9AA6"></stop><stop offset=".55" stop-color="#F4F4F8"></stop><stop offset="1" stop-color="#5E5E6C"></stop></linearGradient>
+<symbol id="i-sparkle" viewBox="0 0 100 100"><path d="M50 0 C55 35 65 45 100 50 C65 55 55 65 50 100 C45 65 35 55 0 50 C35 45 45 35 50 0 Z" fill="url(#chrome)" stroke="#55556A" stroke-width="1.5"></path></symbol>
+<symbol id="i-heart" viewBox="0 0 100 100"><path d="M50 90 C14 66 4 44 12 28 C20 12 42 14 50 32 C58 14 80 12 88 28 C96 44 86 66 50 90 Z" fill="#FF5FA8" stroke="#2A1F26" stroke-width="3" stroke-linejoin="round"></path></symbol>
+<symbol id="i-smile" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFE04D" stroke="#2A1F26" stroke-width="3"></circle><circle cx="36" cy="40" r="5" fill="#2A1F26"></circle><circle cx="64" cy="40" r="5" fill="#2A1F26"></circle><path d="M28 58 Q50 80 72 58" fill="none" stroke="#2A1F26" stroke-width="5" stroke-linecap="round"></path></symbol>
+<symbol id="i-flower" viewBox="0 0 100 100"><g stroke="#FF5FA8" stroke-width="15" stroke-linecap="round"><path d="M50 8 L50 92"></path><path d="M14 29 L86 71"></path><path d="M14 71 L86 29"></path></g></symbol>
+</defs>
+</svg>
+
+<header class="hero-grid">
+<div class="stage">
+
+
+<svg class="deco" style="inset: 0; width: 100%; height: 100%" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true">
+<g filter="url(#rough)" fill="none" stroke="#E2DFDA" stroke-linecap="round">
+<path d="M330 -40 L1180 1040" stroke-width="70" stroke-dasharray="10 30"></path>
+<path d="M302 -40 L1152 1040" stroke-width="7"></path>
+<path d="M358 -40 L1208 1040" stroke-width="7"></path>
+</g>
+</svg>
+
+<p class="washi"><span>Cute Papers</span><i aria-hidden="true">&#9786;</i><span>Hand Painted Pieces</span><i aria-hidden="true">&#9786;</i><span>Textures &amp; Colours</span><i aria-hidden="true">&#9786;</i><span>Made in Naarm</span></p>
+
+<nav aria-label="Main" class="lbl-nav" style="left: 32px; top: 32px; z-index: 3">
+<a class="on" href="#top">Home</a>
+<a href="#shop">Shop</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<a class="logo" href="#top" aria-label="Trinket Pockets home" style="left: 50%; top: 22px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; z-index: 3">
+<h1 style="margin: 0; line-height: 0"><img src="https://static.wixstatic.com/media/cebbd2_34f718ece1f6498a864c384671f24d9c~mv2.png" alt="Trinket Pockets" width="2000" height="950" style="display: block; width: 320px; max-width: 100%; height: auto"></h1>
+<span class="mont" style="font-weight: 500; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: #2A1F26">Hand-packed in Melbourne</span>
+</a>
+
+<div class="stamp" style="right: 28px; top: 32px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; z-index: 3">
+<div style="display: flex; gap: 8px">
+<button type="button" class="icon-btn cart-btn" data-cart-open aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><span class="cart-n" data-cart-count></span></button>
+<a class="icon-btn" href="#contact" aria-label="Account">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+</a>
+
+</div>
+</div>
+
+
+
+<svg class="deco" style="left: 67.4%; top: 318px; width: 78px; transform: rotate(-8deg); z-index: 4" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+
+<svg class="deco" style="left: 12%; top: 18px; width: 130px" viewBox="0 0 120 180" aria-hidden="true">
+<g filter="url(#crayon)"><path d="M60 8 C88 20 104 64 100 104 C96 136 76 146 60 146 C42 146 20 138 18 104 C16 62 34 18 60 8 Z" fill="#3FA66A"></path><path d="M54 140 L66 140 L68 176 L52 176 Z" fill="#7A4A2E"></path></g>
+</svg>
+<img class="deco" src="https://static.wixstatic.com/media/cebbd2_d650bcdf68c04e199ab0452febc20abe~mv2.png" alt="" width="363" height="252" style="left: 22%; top: 60px; width: 140px; height: auto">
+<svg class="deco" style="right: 6%; top: 0; width: 230px" viewBox="0 0 220 220" aria-hidden="true">
+<g filter="url(#crayon)"><path d="M70 10 C100 20 112 64 108 104 C104 140 84 150 66 150 C46 150 24 140 22 104 C20 60 40 18 70 10 Z" fill="#D9EE4A"></path><path d="M150 0 C182 14 196 60 192 104 C188 146 166 158 146 158 C124 158 100 146 98 104 C96 56 116 10 150 0 Z" fill="#3FA66A"></path><path d="M60 146 L72 146 L74 190 L58 190 Z" fill="#7A4A2E"></path><path d="M140 154 L154 154 L156 204 L138 204 Z" fill="#7A4A2E"></path></g>
+</svg>
+
+<svg class="deco" style="left: 17%; top: 230px; width: 250px; transform: rotate(-7deg)" viewBox="0 0 230 120" aria-hidden="true">
+<g stroke="#2A1F26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M112 28 L156 4" fill="none"></path><circle cx="157" cy="4" r="2.5" fill="#2A1F26"></circle>
+<rect x="8" y="26" width="214" height="12" rx="6" fill="#EADBAE"></rect>
+<rect x="12" y="38" width="206" height="36" fill="#F4E6BA"></rect>
+<rect x="12" y="74" width="206" height="24" fill="#2F7D55"></rect>
+<g fill="#FFFFFF"><rect x="22" y="44" width="24" height="22" rx="2"></rect><rect x="54" y="44" width="24" height="22" rx="2"></rect><rect x="86" y="44" width="24" height="22" rx="2"></rect><rect x="120" y="44" width="24" height="22" rx="2"></rect><rect x="152" y="44" width="24" height="22" rx="2"></rect><rect x="184" y="44" width="24" height="22" rx="2"></rect></g>
+<rect x="100" y="78" width="30" height="16" fill="#FF7AB8"></rect>
+<g fill="#2A1F26"><circle cx="44" cy="102" r="8"></circle><circle cx="70" cy="102" r="8"></circle><circle cx="160" cy="102" r="8"></circle><circle cx="186" cy="102" r="8"></circle></g>
+</g>
+</svg>
+
+<img class="deco" src="https://static.wixstatic.com/media/cebbd2_b0d158511eed4c34bfea23e55d2011fd~mv2.webp" alt="" width="260" height="149" style="left: 5%; top: 314px; width: 170px; height: auto">
+
+<svg class="deco" style="left: 19%; top: 380px; width: 84px; transform: rotate(-10deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-heart"></use></svg>
+
+<img class="deco" src="https://static.wixstatic.com/media/cebbd2_59dd1ae692ef461d800d7f588deb55ca~mv2.png" alt="what type of art do you make?" width="184" height="199" style="left: 3%; top: 470px; width: 190px; height: auto; transform: rotate(-7deg); z-index: 2">
+
+<svg class="deco" style="left: 25%; top: 470px; width: 92px" viewBox="0 0 100 100" aria-hidden="true">
+<polygon points="55,0 57,32 85,14 67,42 99,55 67,57 85,85 57,67 44,99 42,67 14,85 32,57 0,44 32,42 14,14 42,32" fill="#FF5FA8"></polygon>
+</svg>
+
+<div class="pouch" style="left: 0; bottom: 0; width: 477px; height: 321px; z-index: 2; padding: 14px; background: #FFFFFF; box-shadow: 0 12px 20px -12px rgba(40,30,38,.4)">
+<div class="ph" role="img" aria-label="Clear holographic mesh pocket pouch with a pink zip, filled with trinkets and stickers" style="width: 100%; height: 100%; border-radius: 22px">Image: clear holographic mesh pocket pouch with a pink zip, filled with trinkets and stickers</div>
+</div>
+
+<img class="deco" src="https://static.wixstatic.com/media/cebbd2_9d3d907e1ea34492a7ae91bae41abd30~mv2.webp" alt="" width="160" height="160" style="left: 30%; top: 560px; width: 110px; height: auto; transform: rotate(8deg); z-index: 3">
+
+<div class="hero-img" style="left: 36%; top: 300px; width: 370px; transform: rotate(3deg); z-index: 1; background: #FFFFFF; padding: 14px 14px 56px; box-shadow: 0 16px 26px -14px rgba(40,30,38,.5)">
+<span class="tape gingham" style="transform: rotate(-3deg)"></span>
+<div class="ph" role="img" aria-label="Polaroid collage of an air dancer sticker, taped with pink gingham" style="aspect-ratio: 1 / 1">Image: polaroid collage of an air dancer sticker</div>
+</div>
+
+<div class="deco" style="left: 40%; top: 196px; width: 250px; transform: rotate(-6deg); z-index: 2; background: #FFFFFF; padding: 7px; border-radius: 22px; box-shadow: 0 10px 18px -10px rgba(40,30,38,.45)">
+<div class="ph" style="border-radius: 16px; font-size: 13px; height: 84px">Image: sticker</div>
+</div>
+
+<svg class="deco" style="left: 63.5%; top: 430px; width: 56px; z-index: 2" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-flower"></use></svg>
+
+<svg class="deco" style="left: 64%; top: 560px; width: 84px; transform: rotate(-10deg); z-index: 2" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+
+<svg class="deco" style="left: 58.5%; top: 700px; width: 84px; z-index: 2" viewBox="0 0 120 110" aria-hidden="true">
+<g fill="#FFFFFF" stroke="#2A1F26" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 56 C40 20 6 10 10 34 C14 54 40 58 58 56 Z"></path>
+<path d="M62 56 C80 20 114 10 110 34 C106 54 80 58 62 56 Z"></path>
+<path d="M58 60 C36 66 18 90 34 98 C48 104 56 80 58 60 Z"></path>
+<path d="M62 60 C84 66 102 90 86 98 C72 104 64 80 62 60 Z"></path>
+</g>
+</svg>
+
+<svg class="deco" style="right: 3%; top: 214px; width: 70px; transform: rotate(14deg); z-index: 4" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-heart"></use></svg>
+
+<div class="note" style="right: 5%; top: 236px; width: 370px; background: #E9DDA6; padding: 60px 36px 40px; box-sizing: border-box; transform: rotate(1.5deg); box-shadow: 0 22px 30px -16px rgba(60,50,20,.45); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
+<span class="tape dots" style="width: 220px; margin-left: -110px; top: -22px; height: 52px; transform: rotate(3deg)"></span>
+<p style="margin: 0; font-family: 'Courier Prime', 'Courier New', monospace; font-size: 19px; line-height: 1.6">Trinket Pockets is a little shop for small goods, stationery and everyday keepsakes, where pouches, stickers and charms are picked one by one and hand-packed in Melbourne.</p>
+<a href="#contact" class="btn-shop">Say hi
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+
+<div class="deco" style="left: 45%; bottom: 36px; width: 420px; height: 150px; z-index: 3">
+<svg style="position: absolute; inset: 0; width: 100%; height: 100%" viewBox="0 0 440 150" aria-hidden="true">
+<g fill="none" stroke="#2A1F26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 62 L120 22 M112 18 C112 8 128 8 128 18 C128 26 112 26 112 18 Z M160 62 L162 30 M154 26 L162 14 L170 26 L162 32 Z M200 62 L198 18 M190 16 C186 6 210 6 206 16 C204 24 192 24 190 16 Z M240 62 L242 28 M236 24 C230 14 252 12 250 22 C248 30 238 30 236 24 Z M280 62 L278 22 M272 20 L278 8 L284 20 Z"></path>
+<path d="M20 74 C120 56 300 58 410 64 L426 78 L412 92 L424 112 C320 104 140 106 28 124 L40 100 Z" fill="#FFFFFF"></path>
+</g>
+</svg>
+<span style="position: absolute; left: 66px; top: 66px; font-family: 'Reenie Beanie', cursive; font-size: 42px; line-height: 1; transform: rotate(-2deg)">pockets full of little joys</span>
+</div>
+
+<svg class="deco" style="left: 72%; bottom: 0; width: 170px; z-index: 2" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-flower"></use></svg>
+
+</div>
+</header>
+
+
+
+<section id="shop" class="sf-wrap" aria-labelledby="shop-title">
+<div class="sf-rail"><h2 id="shop-title" class="sf-rail-title">Shop</h2></div>
+<div class="sf-grid" id="shop-grid" aria-live="polite"><p class="sf-msg">Loading the shop…</p></div>
+</section>
+
+<footer id="contact" style="background: #2A1F26; color: #FFFFFF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 64px 32px 48px" class="pt-foot">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 class="mont" style="margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 40px; line-height: 1">Contact</h2>
+<span style="color: #FFA3CE; font-size: 24px">[YOUR EMAIL]</span>
+<p class="mont" style="margin: 18px 0 0; font-size: 13px; letter-spacing: .12em; color: #CFC6CC">© 2026 Trinket Pockets</p>
+</div>
+<a href="#top" aria-label="Back to top" style="display: block; width: 132px; height: 132px; text-decoration: none">
+<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+<defs><path id="ring" d="M66 66 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"></path></defs>
+<circle cx="66" cy="66" r="64" fill="#8FE3F2" stroke="#2A1F26" stroke-width="2"></circle>
+<text font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="2.4" fill="#2A1F26"><textPath href="#ring">BACK TO TOP ★ BACK TO TOP ★ BACK TO TOP ★</textPath></text>
+<circle cx="66" cy="66" r="28" fill="#FFFFFF" stroke="#2A1F26" stroke-width="2"></circle>
+<path d="M66 80 L66 52 M54 63 L66 51 L78 63" fill="none" stroke="#2A1F26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.heart').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')})});
+</script>
+<script type="module" src="/js/store.js"></script>
+</body>
+</html>
